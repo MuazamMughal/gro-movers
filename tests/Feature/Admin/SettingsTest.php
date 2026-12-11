@@ -95,6 +95,18 @@ class SettingsTest extends TestCase
         }
     }
 
+    public function test_whatsapp_number_is_validated()
+    {
+        $this->put(route('admin.settings.update', 'general'), $this->generalPayload(['whatsapp' => 'call me']))
+            ->assertSessionHasErrors('general.whatsapp');
+
+        $this->put(route('admin.settings.update', 'general'), $this->generalPayload(['whatsapp' => '+1 (214) 555-0199', 'whatsapp_button' => '0']))
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('+1 (214) 555-0199', Settings::get('general.whatsapp'));
+        $this->assertFalse(Settings::get('general.whatsapp_button'));
+    }
+
     public function test_theme_colors_must_be_hex_and_are_uppercased()
     {
         $colors = ['primary' => '#ffffff', 'secondary' => '#112233', 'tertiary' => '#aa5500', 'muted' => '#f0f0f0', 'border' => '#dddddd'];

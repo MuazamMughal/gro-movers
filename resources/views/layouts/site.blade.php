@@ -54,6 +54,7 @@
     @unless ($bare ?? false)
         <x-site.footer />
         <x-site.mobile-bar />
+        <x-site.whatsapp-button />
     @endunless
 
     @stack('body-end')

@@ -61,6 +61,9 @@
                 @if (Contact::phone())
                     <p class="flex gap-2"><x-site.icon name="phone" class="mt-0.5 size-5 shrink-0 text-tertiary" /><a href="{{ Contact::telHref() }}" class="font-semibold text-primary hover:text-tertiary-soft" data-call-location="footer">{{ Contact::phone() }}</a></p>
                 @endif
+                @if (Contact::whatsappHref())
+                    <p class="flex gap-2"><x-site.whatsapp-icon class="mt-0.5 size-5 shrink-0 text-[#25D366]" /><a href="{{ Contact::whatsappHref() }}" target="_blank" rel="noopener" class="hover:text-tertiary-soft" data-call-location="footer">WhatsApp {{ Contact::whatsapp() }}</a></p>
+                @endif
                 @if (Contact::email())
                     <p class="flex gap-2"><x-site.icon name="mail" class="mt-0.5 size-5 shrink-0 text-tertiary" /><a href="mailto:{{ Contact::email() }}" class="hover:text-tertiary-soft">{{ Contact::email() }}</a></p>
                 @endif

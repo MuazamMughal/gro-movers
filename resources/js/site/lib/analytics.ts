@@ -103,7 +103,7 @@ function location(el: Element): string {
     return 'content';
 }
 
-/** click_to_call for every tel: link, quote_cta_click for links to the quote page. */
+/** click_to_call for every tel: link, whatsapp_click for wa.me links, quote_cta_click for links to the quote page. */
 export function trackClicks(): void {
     document.addEventListener('click', (e) => {
         const link = (e.target as Element | null)?.closest?.('a[href]');
@@ -113,6 +113,8 @@ export function trackClicks(): void {
 
         if (href.startsWith('tel:')) {
             track('click_to_call', { location: location(link), link_url: href });
+        } else if (href.startsWith('https://wa.me/')) {
+            track('whatsapp_click', { location: location(link) });
         } else if (/^(https?:\/\/[^/]+)?\/get-a-quote\/?(\?|#|$)/.test(href)) {
             track('quote_cta_click', { location: location(link), link_text: link.textContent?.trim().slice(0, 60) });
         }

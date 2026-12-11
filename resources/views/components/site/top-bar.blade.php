@@ -23,6 +23,9 @@
             @if (Contact::phone())
                 <li><a href="{{ Contact::telHref() }}" class="flex items-center gap-2 font-semibold text-primary hover:text-tertiary-soft" data-call-location="top_bar"><x-site.icon name="phone" class="size-4 text-tertiary" />{{ Contact::phone() }}</a></li>
             @endif
+            @if (Contact::whatsappHref())
+                <li><a href="{{ Contact::whatsappHref() }}" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-primary" data-call-location="top_bar"><x-site.whatsapp-icon class="size-4 text-[#25D366]" />WhatsApp</a></li>
+            @endif
         </ul>
         <x-site.social-links compact class="hidden shrink-0 border-l border-white/20 pl-4 xl:flex" />
     </div>

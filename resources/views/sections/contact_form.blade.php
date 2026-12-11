@@ -11,6 +11,9 @@
                 @if (\App\Support\Contact::phone())
                     <div class="flex gap-3"><x-site.icon name="phone" class="size-6 text-tertiary" /><div><p class="font-bold">Phone</p><a href="{{ \App\Support\Contact::telHref() }}" class="text-lg hover:text-tertiary-strong" data-call-location="contact">{{ \App\Support\Contact::phone() }}</a></div></div>
                 @endif
+                @if (\App\Support\Contact::whatsappHref())
+                    <div class="flex gap-3"><x-site.whatsapp-icon class="size-6 shrink-0 text-[#25D366]" /><div><p class="font-bold">WhatsApp</p><a href="{{ \App\Support\Contact::whatsappHref() }}" target="_blank" rel="noopener" class="hover:text-tertiary-strong" data-call-location="contact">{{ \App\Support\Contact::whatsapp() }}</a></div></div>
+                @endif
                 @if (\App\Support\Contact::email())
                     <div class="flex gap-3"><x-site.icon name="mail" class="size-6 text-tertiary" /><div><p class="font-bold">Email</p><a href="mailto:{{ \App\Support\Contact::email() }}" class="hover:text-tertiary-strong">{{ \App\Support\Contact::email() }}</a></div></div>
                 @endif

@@ -152,6 +152,34 @@ class LayoutTest extends TestCase
         $this->assertStringNotContainsString('<p class="font-bold">Phone</p>', $contact);
     }
 
+    public function test_whatsapp_number_adds_links_and_a_floating_button()
+    {
+        $this->assertStringNotContainsString('wa.me', $this->get('/services')->getContent());
+
+        Settings::set('general.whatsapp', '(214) 555-0199');
+        Settings::set('general.whatsapp_message', 'Hi there & hello');
+        Settings::set('general.whatsapp_button', true);
+        Settings::flush();
+
+        $href = 'https://wa.me/12145550199?text=Hi%20there%20%26%20hello';
+        $home = $this->get('/services')->assertOk()->getContent();
+        $this->assertStringContainsString('href="'.$href.'"', $home);
+        $this->assertStringContainsString('data-call-location="whatsapp_float"', $home);
+        $this->assertStringContainsString('data-call-location="top_bar"><svg', $home);
+
+        $contact = $this->get(Page::system(SystemPage::Contact)->publicPath())->getContent();
+        $this->assertStringContainsString('<p class="font-bold">WhatsApp</p>', $contact);
+
+        Settings::set('general.whatsapp_button', false);
+        Settings::set('general.whatsapp', '+44 20 7946 0958');
+        Settings::set('general.whatsapp_message', null);
+        Settings::flush();
+
+        $home = $this->get('/services')->getContent();
+        $this->assertStringNotContainsString('whatsapp_float', $home);
+        $this->assertStringContainsString('href="https://wa.me/442079460958"', $home);
+    }
+
     public function test_pages_with_their_own_form_section_do_not_get_a_second_one()
     {
         $quote = Page::system(SystemPage::Quote);
