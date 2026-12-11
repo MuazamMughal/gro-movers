@@ -56,8 +56,10 @@
             @endif
         </div>
 
-        <p class="mt-12 text-center text-secondary-light">
-            Prefer to talk? Call us at <a href="{{ \App\Support\Contact::telHref() }}" class="font-bold text-secondary hover:text-tertiary-strong" data-call-location="404">{{ \App\Support\Contact::phone() }}</a>.
-        </p>
+        @if (\App\Support\Contact::phone())
+            <p class="mt-12 text-center text-secondary-light">
+                Prefer to talk? Call us at <a href="{{ \App\Support\Contact::telHref() }}" class="font-bold text-secondary hover:text-tertiary-strong" data-call-location="404">{{ \App\Support\Contact::phone() }}</a>.
+            </p>
+        @endif
     </x-site.section>
 @endsection

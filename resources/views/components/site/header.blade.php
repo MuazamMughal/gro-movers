@@ -12,7 +12,7 @@
     $items = Menus::for(MenuLocation::Header);
     $mobileItems = Menus::mobile();
     $logo = Settings::get('branding.logo_light_id');
-    $company = Settings::get('general.company_name');
+    $company = \App\Support\Seo::siteName();
     $current = '/'.ltrim(request()->path(), '/');
     $isCurrent = fn (?string $url) => $url !== null && rtrim(strtok($url, '#'), '/') === rtrim($current, '/');
 @endphp

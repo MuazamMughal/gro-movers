@@ -4,6 +4,7 @@ namespace App\Mail;
 
 use App\Models\Lead;
 use App\Support\Contact;
+use App\Support\Seo;
 use App\Support\Settings;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -34,7 +35,7 @@ class LeadAutoReply extends Mailable implements ShouldQueue
     public function content(): Content
     {
         return new Content(view: 'mail.lead-auto-reply', with: [
-            'company' => Settings::get('general.company_name'),
+            'company' => Seo::siteName(),
             'paragraphs' => preg_split('/\R{2,}/', trim($this->fill((string) Settings::get('email.auto_reply_body', '')))),
         ]);
     }
@@ -47,7 +48,7 @@ class LeadAutoReply extends Mailable implements ShouldQueue
             '{first_name}' => strtok($this->lead->full_name, ' ') ?: $this->lead->full_name,
             '{move_date}' => $this->lead->move_date->format('l, F j, Y'),
             '{move_type}' => $this->lead->move_type_name,
-            '{company}' => (string) Settings::get('general.company_name'),
+            '{company}' => Seo::siteName(),
             '{phone}' => Contact::phone(),
         ]);
     }

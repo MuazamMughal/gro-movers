@@ -65,7 +65,9 @@ class FormController extends Controller
             'user_agent' => Str::limit((string) $request->userAgent(), 1000, ''),
         ]);
 
-        Mail::to($this->recipients())->queue(new LeadReceived($lead));
+        if ($to = $this->recipients()) {
+            Mail::to($to)->queue(new LeadReceived($lead));
+        }
 
         if (Settings::get('email.auto_reply_enabled')) {
             Mail::to($lead->email, $lead->full_name)->queue(new LeadAutoReply($lead));
@@ -87,7 +89,9 @@ class FormController extends Controller
             'ip' => $request->ip(),
         ]);
 
-        Mail::to($this->recipients())->queue(new ContactReceived($message));
+        if ($to = $this->recipients()) {
+            Mail::to($to)->queue(new ContactReceived($message));
+        }
 
         return $this->success($request, 'contact');
     }
@@ -171,6 +175,6 @@ class FormController extends Controller
     {
         $recipients = array_values(array_filter((array) Settings::get('email.lead_recipients', [])));
 
-        return $recipients ?: [(string) Settings::get('general.email')];
+        return $recipients ?: array_values(array_filter([(string) Settings::get('general.email')]));
     }
 }

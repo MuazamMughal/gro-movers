@@ -5,7 +5,7 @@
 @php
     $navy = \App\Support\Settings::get('theme.secondary', '#0A2E5C');
     $orange = \App\Support\Settings::get('theme.tertiary', '#F66419');
-    $company = \App\Support\Settings::get('general.company_name');
+    $company = \App\Support\Seo::siteName();
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -35,7 +35,7 @@
                     </tr>
                     <tr>
                         <td style="padding:16px 28px;background:#f8fafc;color:#64748b;font-size:12px;line-height:1.5;">
-                            {{ $company }} · {{ \App\Support\Contact::address() }} · {{ \App\Support\Contact::phone() }}
+                            {{ implode(' · ', array_filter([$company, \App\Support\Contact::address(), \App\Support\Contact::phone()])) }}
                         </td>
                     </tr>
                 </table>

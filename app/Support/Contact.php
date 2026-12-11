@@ -33,14 +33,14 @@ class Contact
     public static function address(): string
     {
         $g = Settings::group('general');
+        $region = trim(($g['address_state'] ?? '').' '.($g['address_zip'] ?? ''));
 
-        return trim(sprintf(
-            '%s, %s, %s %s',
-            $g['address_street'] ?? '',
-            $g['address_city'] ?? '',
-            $g['address_state'] ?? '',
-            $g['address_zip'] ?? '',
-        ), ' ,');
+        // "1234 Commerce St, Dallas, TX 75201", skipping whatever is empty.
+        return implode(', ', array_filter([
+            trim((string) ($g['address_street'] ?? '')),
+            trim((string) ($g['address_city'] ?? '')),
+            $region,
+        ], fn (string $part) => $part !== ''));
     }
 
     /**

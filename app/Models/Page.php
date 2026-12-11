@@ -71,7 +71,7 @@ class Page extends Model
             $city = Settings::get('general.address_city');
             $state = Settings::get('general.address_state');
 
-            return $city ? "Movers in {$city}, {$state}" : $this->title;
+            return $city ? 'Movers in '.implode(', ', array_filter([$city, $state])) : $this->title;
         }
 
         return $this->title;

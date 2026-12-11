@@ -3,7 +3,7 @@
 namespace App\Mail;
 
 use App\Models\Lead;
-use App\Support\Settings;
+use App\Support\Seo;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -34,7 +34,7 @@ class LeadReceived extends Mailable implements ShouldQueue
     public function content(): Content
     {
         return new Content(view: 'mail.lead-received', with: [
-            'company' => Settings::get('general.company_name'),
+            'company' => Seo::siteName(),
             'adminUrl' => route('admin.leads.show', $this->lead),
         ]);
     }

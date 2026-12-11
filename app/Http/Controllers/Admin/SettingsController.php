@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Settings\SettingsTabs;
 use App\Support\MailSettings;
+use App\Support\Seo;
 use App\Support\Settings;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -82,7 +83,7 @@ class SettingsController extends Controller
         try {
             Mail::raw(
                 'This is a test email from your website admin. If you received it, email delivery works.',
-                fn ($message) => $message->to($request->user()->email)->subject('Test email from '.Settings::get('general.company_name')),
+                fn ($message) => $message->to($request->user()->email)->subject('Test email from '.Seo::siteName()),
             );
         } catch (Throwable $e) {
             Inertia::flash('toast', ['type' => 'error', 'message' => 'Sending failed: '.$e->getMessage()]);

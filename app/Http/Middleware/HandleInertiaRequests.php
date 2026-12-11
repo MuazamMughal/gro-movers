@@ -84,7 +84,7 @@ class HandleInertiaRequests extends Middleware
         $url = fn (string $key) => $media->get(Settings::get($key))?->url(480);
 
         return [
-            'name' => (string) Settings::get('general.company_name', config('app.name')),
+            'name' => (string) (Settings::get('general.company_name') ?: config('app.name')),
             'logo' => $url('branding.logo_light_id'),
             'logoDark' => $url('branding.logo_dark_id'),
             'icon' => $url('branding.favicon_id') ?? '/favicon.png',

@@ -55,21 +55,14 @@ class Schema
         return array_filter([
             '@type' => 'MovingCompany',
             '@id' => static::businessId(),
-            'name' => $g['company_name'] ?? null,
+            'name' => Seo::siteName(),
             'legalName' => $g['legal_name'] ?? null,
             'url' => Seo::absoluteUrl('/'),
             'logo' => $logo ? ['@type' => 'ImageObject', 'url' => $logo['url'], 'width' => $logo['width'], 'height' => $logo['height']] : null,
             'image' => $image['url'] ?? null,
             'telephone' => Contact::phone() ? substr(Contact::telHref(), 4) : null,
             'email' => Contact::email() ?: null,
-            'address' => array_filter([
-                '@type' => 'PostalAddress',
-                'streetAddress' => $g['address_street'] ?? null,
-                'addressLocality' => $g['address_city'] ?? null,
-                'addressRegion' => $g['address_state'] ?? null,
-                'postalCode' => $g['address_zip'] ?? null,
-                'addressCountry' => 'US',
-            ]),
+            'address' => static::postalAddress($g),
             'geo' => filled($g['lat'] ?? null) && filled($g['lng'] ?? null)
                 ? ['@type' => 'GeoCoordinates', 'latitude' => (float) $g['lat'], 'longitude' => (float) $g['lng']]
                 : null,
@@ -85,6 +78,24 @@ class Schema
             'hasOfferCatalog' => static::offerCatalog(),
             ...$extra,
         ], fn ($v) => $v !== null && $v !== []);
+    }
+
+    /**
+     * The company's PostalAddress, or null when every address field is empty.
+     *
+     * @param  array<string, mixed>  $g
+     * @return array<string, string>|null
+     */
+    private static function postalAddress(array $g): ?array
+    {
+        $parts = array_filter([
+            'streetAddress' => $g['address_street'] ?? null,
+            'addressLocality' => $g['address_city'] ?? null,
+            'addressRegion' => $g['address_state'] ?? null,
+            'postalCode' => $g['address_zip'] ?? null,
+        ], 'filled');
+
+        return $parts === [] ? null : ['@type' => 'PostalAddress', ...$parts, 'addressCountry' => 'US'];
     }
 
     /** @return array<string, mixed> */

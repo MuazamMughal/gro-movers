@@ -12,5 +12,7 @@
             </td>
         </tr>
     </table>
-    <p style="margin:20px 0 0;font-size:14px;color:#475569;">Questions in the meantime? Call us at <a href="{{ \App\Support\Contact::telHref() }}" style="color:#0a2e5c;font-weight:bold;">{{ \App\Support\Contact::phone() }}</a>.</p>
+    @if (\App\Support\Contact::phone())
+        <p style="margin:20px 0 0;font-size:14px;color:#475569;">Questions in the meantime? Call us at <a href="{{ \App\Support\Contact::telHref() }}" style="color:#0a2e5c;font-weight:bold;">{{ \App\Support\Contact::phone() }}</a>.</p>
+    @endif
 @endcomponent

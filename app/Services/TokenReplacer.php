@@ -18,7 +18,7 @@ class TokenReplacer
     public function __construct(?Area $area = null, ?Service $service = null, array $extra = [])
     {
         $this->tokens = array_filter([
-            'company' => (string) Settings::get('general.company_name', config('app.name')),
+            'company' => (string) (Settings::get('general.company_name') ?: config('app.name')),
             'phone' => (string) Settings::get('general.phone', ''),
             'city' => $area?->city ?? Settings::get('general.address_city'),
             'state' => $area?->state_name,

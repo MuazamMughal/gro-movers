@@ -96,7 +96,7 @@ class Seo
 
     public static function siteName(): string
     {
-        return (string) Settings::get('general.company_name', config('app.name'));
+        return (string) (Settings::get('general.company_name') ?: config('app.name'));
     }
 
     private static function withPage(string $title, int $page): string

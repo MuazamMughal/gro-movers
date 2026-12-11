@@ -3,7 +3,7 @@
 namespace App\Mail;
 
 use App\Models\ContactMessage;
-use App\Support\Settings;
+use App\Support\Seo;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -34,7 +34,7 @@ class ContactReceived extends Mailable implements ShouldQueue
     public function content(): Content
     {
         return new Content(view: 'mail.contact-received', with: [
-            'company' => Settings::get('general.company_name'),
+            'company' => Seo::siteName(),
             'adminUrl' => route('admin.messages.show', $this->contactMessage),
         ]);
     }

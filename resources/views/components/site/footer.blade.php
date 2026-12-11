@@ -10,7 +10,7 @@
     use App\Support\Menus;
     use App\Support\Settings;
 
-    $company = Settings::get('general.company_name');
+    $company = \App\Support\Seo::siteName();
     $logo = Settings::get('branding.logo_dark_id');
     $columns = collect([MenuLocation::Footer1, MenuLocation::Footer2, MenuLocation::Footer3])
         ->map(fn ($location) => ['title' => Menus::title($location), 'items' => Menus::for($location)])
@@ -55,7 +55,9 @@
         <div class="lg:col-start-5">
             <p class="mb-4 font-bold tracking-wide uppercase">Contact</p>
             <address class="space-y-2.5 text-primary/75 not-italic">
-                <p class="flex gap-2"><x-site.icon name="map-pin" class="mt-0.5 size-5 shrink-0 text-tertiary" /><span>{{ Contact::address() }}</span></p>
+                @if (Contact::address())
+                    <p class="flex gap-2"><x-site.icon name="map-pin" class="mt-0.5 size-5 shrink-0 text-tertiary" /><span>{{ Contact::address() }}</span></p>
+                @endif
                 @if (Contact::phone())
                     <p class="flex gap-2"><x-site.icon name="phone" class="mt-0.5 size-5 shrink-0 text-tertiary" /><a href="{{ Contact::telHref() }}" class="font-semibold text-primary hover:text-tertiary-soft" data-call-location="footer">{{ Contact::phone() }}</a></p>
                 @endif

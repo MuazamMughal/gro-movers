@@ -102,6 +102,6 @@
     </button>
 
     @if ($tcpa = Settings::get('forms.tcpa_text'))
-        <p class="mt-4 text-xs leading-relaxed text-secondary-light">{{ str_replace('{company}', Settings::get('general.company_name'), $tcpa) }}</p>
+        <p class="mt-4 text-xs leading-relaxed text-secondary-light">{{ str_replace('{company}', \App\Support\Seo::siteName(), $tcpa) }}</p>
     @endif
 </form>

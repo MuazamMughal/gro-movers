@@ -84,6 +84,17 @@ class SettingsTest extends TestCase
         $this->assertSame('Acme Movers', Settings::get('general.company_name'));
     }
 
+    public function test_general_contact_details_can_be_emptied()
+    {
+        $blank = array_fill_keys(['company_name', 'phone', 'email', 'address_street', 'address_city', 'address_state', 'address_zip'], '');
+
+        $this->put(route('admin.settings.update', 'general'), $this->generalPayload($blank))->assertSessionHasNoErrors();
+
+        foreach (array_keys($blank) as $key) {
+            $this->assertNull(Settings::get("general.{$key}"), $key);
+        }
+    }
+
     public function test_theme_colors_must_be_hex_and_are_uppercased()
     {
         $colors = ['primary' => '#ffffff', 'secondary' => '#112233', 'tertiary' => '#aa5500', 'muted' => '#f0f0f0', 'border' => '#dddddd'];

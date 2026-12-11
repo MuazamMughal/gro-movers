@@ -131,6 +131,27 @@ class LayoutTest extends TestCase
         $this->assertStringContainsString('action="/forms/quote"', $quote);
     }
 
+    public function test_empty_company_details_leave_no_broken_links_or_text()
+    {
+        foreach (['company_name', 'phone', 'email', 'address_street', 'address_city', 'address_state', 'address_zip'] as $key) {
+            Settings::set("general.{$key}", null);
+        }
+        Settings::flush();
+
+        foreach (['/', Page::system(SystemPage::Contact)->publicPath(), '/no-such-page'] as $url) {
+            $html = $this->get($url)->getContent();
+
+            $this->assertStringNotContainsString('href="tel:+"', $html, $url);
+            $this->assertStringNotContainsString('href="mailto:"', $html, $url);
+            $this->assertStringNotContainsString('"PostalAddress"', $html, $url);
+            $this->assertStringContainsString(config('app.name'), $html, $url);
+        }
+
+        $contact = $this->get(Page::system(SystemPage::Contact)->publicPath())->getContent();
+        $this->assertStringNotContainsString('<p class="font-bold">Office</p>', $contact);
+        $this->assertStringNotContainsString('<p class="font-bold">Phone</p>', $contact);
+    }
+
     public function test_pages_with_their_own_form_section_do_not_get_a_second_one()
     {
         $quote = Page::system(SystemPage::Quote);

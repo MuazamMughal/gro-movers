@@ -9,7 +9,7 @@
 
     $urls = (array) Settings::get('general.social', []);
     $networks = collect(config('social.networks'))->filter(fn ($network, $key) => filled($urls[$key] ?? null));
-    $company = Settings::get('general.company_name');
+    $company = \App\Support\Seo::siteName();
 @endphp
 @if ($networks->isNotEmpty())
     <ul {{ $attributes->class(['flex flex-wrap items-center', 'gap-1' => $compact, 'gap-2.5' => ! $compact]) }} aria-label="Social media">
